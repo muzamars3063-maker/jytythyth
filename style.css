@@ -1,0 +1,718 @@
+/* ==========================================================================
+   ODDIY VA ISHONCHLI MUSIQA SAYTI DIZAYNI
+   ========================================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background-color: #12141a;
+  color: #e2e8f0;
+  min-height: 100vh;
+  padding-bottom: 40px;
+}
+
+.wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* YUQORI HEADER */
+.header {
+  background: #1a1d26;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border: 1px solid #2d3342;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo-icon {
+  font-size: 2rem;
+  color: #3b82f6;
+  background: rgba(59, 130, 246, 0.15);
+  padding: 12px;
+  border-radius: 10px;
+}
+
+.logo-area h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.logo-area h1 span {
+  color: #3b82f6;
+}
+
+.logo-area p {
+  font-size: 0.88rem;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+/* QIDIRUV MAYDONI */
+.search-section {
+  width: 100%;
+}
+
+.search-form {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+.search-input-wrapper {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  color: #64748b;
+  font-size: 1rem;
+}
+
+.search-input-wrapper input {
+  width: 100%;
+  padding: 13px 40px 13px 42px;
+  background: #0f1117;
+  border: 1px solid #333a4d;
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.search-input-wrapper input:focus {
+  border-color: #3b82f6;
+  background: #141822;
+}
+
+.btn-clear {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.btn-search {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 0 24px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.btn-search:hover {
+  background: #1d4ed8;
+}
+
+/* HEADER TOOLS */
+.header-tools {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-upload, .btn-tool {
+  background: #242938;
+  border: 1px solid #333a4d;
+  color: #cbd5e1;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.btn-upload:hover, .btn-tool:hover {
+  background: #2e3547;
+  color: white;
+}
+
+/* ASOSIY PLEYER */
+.main-player-card {
+  background: #1e2330;
+  border-radius: 12px;
+  padding: 18px 24px;
+  border: 1px solid #333a4d;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+  position: sticky;
+  top: 15px;
+  z-index: 100;
+}
+
+.player-top-row {
+  display: grid;
+  grid-template-columns: 280px 1fr 240px;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Qo'shiq info */
+.current-track-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  overflow: hidden;
+}
+
+.track-cover-box {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #0f1117;
+}
+
+.track-cover-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sound-indicator {
+  position: absolute;
+  bottom: 4px;
+  left: 4px;
+  right: 4px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 3px;
+  height: 16px;
+}
+
+.sound-indicator span {
+  width: 3px;
+  height: 100%;
+  background: #3b82f6;
+  border-radius: 2px;
+  animation: bounce 0.8s infinite alternate ease-in-out;
+}
+.sound-indicator span:nth-child(1) { animation-delay: 0.1s; }
+.sound-indicator span:nth-child(2) { animation-delay: 0.3s; }
+.sound-indicator span:nth-child(3) { animation-delay: 0.2s; }
+.sound-indicator span:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes bounce {
+  from { height: 4px; }
+  to { height: 16px; }
+}
+
+.track-text {
+  overflow: hidden;
+}
+
+.track-text h2 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: white;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track-text p {
+  font-size: 0.82rem;
+  color: #94a3b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  background: #2a3144;
+  color: #38bdf8;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-top: 4px;
+}
+
+/* Pleyer boshqaruvi */
+.player-controls-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.controls-buttons {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.btn-ctrl {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 6px;
+  transition: color 0.2s;
+}
+
+.btn-ctrl:hover {
+  color: white;
+}
+
+.btn-ctrl.active {
+  color: #3b82f6;
+}
+
+.btn-play-pause {
+  width: 44px;
+  height: 44px;
+  background: #3b82f6;
+  color: white !important;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.btn-play-pause:hover {
+  background: #2563eb;
+  transform: scale(1.05);
+}
+
+.progress-bar-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.progress-bar-area span {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  min-width: 35px;
+  font-variant-numeric: tabular-nums;
+}
+
+.seek-slider-box {
+  position: relative;
+  flex: 1;
+  height: 6px;
+  background: #333a4d;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.seek-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: #3b82f6;
+  border-radius: 4px;
+  width: 0%;
+}
+
+.seek-slider-box input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Ovoz va qo'shimchalar */
+.player-right-tools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.btn-like {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.btn-like.liked {
+  color: #ef4444;
+}
+
+.volume-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-icon-simple {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.volume-box input[type="range"] {
+  width: 70px;
+  accent-color: #3b82f6;
+  cursor: pointer;
+}
+
+.btn-mode-toggle {
+  background: #283042;
+  border: 1px solid #3d4760;
+  color: #cbd5e1;
+  font-size: 0.78rem;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-mode-toggle:hover, .btn-mode-toggle.active {
+  background: #3b82f6;
+  color: white;
+  border-color: #3b82f6;
+}
+
+/* Video / Audio Oqim Ekrani */
+.stream-screen-container {
+  display: none;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #2d3342;
+}
+
+.stream-screen-container.open {
+  display: block;
+}
+
+.stream-screen {
+  width: 100%;
+  max-width: 640px;
+  height: 360px;
+  margin: 0 auto;
+  background: #000;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.stream-screen iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* JANRLAR VA TUGMALAR */
+.categories-bar {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.cat-btn {
+  background: #1a1d26;
+  border: 1px solid #2d3342;
+  color: #94a3b8;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+}
+
+.cat-btn:hover {
+  background: #242938;
+  color: white;
+}
+
+.cat-btn.active {
+  background: #2563eb;
+  color: white;
+  border-color: #2563eb;
+}
+
+/* MASHHUR IJROCHILAR */
+.artists-quick-bar {
+  background: #161922;
+  padding: 12px 16px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.artists-label {
+  font-size: 0.82rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.artists-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.artist-chip {
+  background: #202533;
+  border: 1px solid #2e3547;
+  color: #cbd5e1;
+  padding: 5px 12px;
+  border-radius: 14px;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.artist-chip:hover {
+  background: #3b82f6;
+  color: white;
+  border-color: #3b82f6;
+}
+
+/* ASOSIY RO'YXAT VA JADVAL */
+.content-section {
+  background: #1a1d26;
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid #2d3342;
+}
+
+.section-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.section-title-row h3 {
+  font-size: 1.15rem;
+  color: white;
+}
+
+.section-title-row p {
+  font-size: 0.82rem;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+.badge-count {
+  background: #283042;
+  color: #94a3b8;
+  font-size: 0.78rem;
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+
+.songs-table-container {
+  overflow-x: auto;
+}
+
+.songs-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.songs-table th {
+  padding: 10px 12px;
+  color: #64748b;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  border-bottom: 1px solid #2d3342;
+  font-weight: 600;
+}
+
+.songs-table td {
+  padding: 12px;
+  border-bottom: 1px solid #242938;
+  font-size: 0.88rem;
+}
+
+.song-row {
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.song-row:hover {
+  background: #242938;
+}
+
+.song-row.playing {
+  background: #1e293b;
+  border-left: 3px solid #3b82f6;
+}
+
+.song-cell-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.song-thumb {
+  width: 42px;
+  height: 42px;
+  border-radius: 6px;
+  object-fit: cover;
+  background: #0f1117;
+}
+
+.song-name-box h4 {
+  font-size: 0.9rem;
+  color: #f1f5f9;
+  font-weight: 600;
+}
+
+.song-name-box p {
+  font-size: 0.78rem;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+.song-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-table-action {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 0.95rem;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 4px;
+}
+
+.btn-table-action:hover {
+  color: white;
+  background: #333a4d;
+}
+
+.btn-table-action.liked {
+  color: #ef4444;
+}
+
+/* No results / Loading */
+.no-results-box {
+  text-align: center;
+  padding: 40px 20px;
+  color: #94a3b8;
+}
+
+.no-results-icon {
+  font-size: 2.5rem;
+  color: #3b82f6;
+  margin-bottom: 12px;
+}
+
+/* FOOTER */
+.footer {
+  text-align: center;
+  font-size: 0.82rem;
+  color: #64748b;
+  padding: 10px;
+}
+
+/* TOAST */
+.toast-box {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.toast {
+  background: #1e293b;
+  color: white;
+  border: 1px solid #3b82f6;
+  padding: 12px 18px;
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .player-top-row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .player-right-tools {
+    justify-content: center;
+  }
+  .search-form {
+    flex-direction: column;
+  }
+  .btn-search {
+    justify-content: center;
+    padding: 12px;
+  }
+}
